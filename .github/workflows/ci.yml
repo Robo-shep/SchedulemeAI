@@ -33,8 +33,8 @@ jobs:
       - name: Type check (mypy)
         run: uv run mypy
 
-      - name: Tests (pytest)
-        run: uv run pytest
+      - name: Tests (pytest, coverage >=80% on core)
+        run: uv run pytest --cov=chronos.core --cov-fail-under=80
 
       - name: Architecture contracts (import-linter)
         run: uv run lint-imports
